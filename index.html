@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ===== VIEW 1: Student Information Form ===== -->
+    <div id="formView">
+      <div class="card">
+        <header class="card-header">
+          <h1>Student Information Form</h1>
+          <p>Please fill in all the details below to register as a student.</p>
+        </header>
+
+        <form id="studentForm" novalidate>
+          <fieldset class="section">
+            <legend>Personal Information</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" placeholder="e.g. Ahmed Khan">
+                <span class="error" id="studentNameError"></span>
+              </div>
+              <div class="field">
+                <label for="fatherName">Father's Name</label>
+                <input type="text" id="fatherName" placeholder="e.g. Muhammad Khan">
+                <span class="error" id="fatherNameError"></span>
+              </div>
+              <div class="field">
+                <label for="contact">Contact Number</label>
+                <input type="tel" id="contact" placeholder="03XX-XXXXXXX or +923XXXXXXXXX">
+                <span class="error" id="contactError"></span>
+              </div>
+              <div class="field">
+                <label for="cnic">CNIC Number</label>
+                <input type="text" id="cnic" placeholder="XXXXX-XXXXXXX-X" maxlength="15">
+                <span class="error" id="cnicError"></span>
+              </div>
+              <div class="field">
+                <label for="email">Gmail Address</label>
+                <input type="email" id="email" placeholder="example@gmail.com">
+                <span class="error" id="emailError"></span>
+              </div>
+              <div class="field">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob">
+                <span class="error" id="dobError"></span>
+              </div>
+              <div class="field full">
+                <span class="label">Gender</span>
+                <div class="radio-group">
+                  <label class="radio"><input type="radio" name="gender" value="Male"> Male</label>
+                  <label class="radio"><input type="radio" name="gender" value="Female"> Female</label>
+                  <label class="radio"><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+                <span class="error" id="genderError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="section">
+            <legend>Educational Information</legend>
+            <div class="edu-block">
+              <h3>Matriculation</h3>
+              <div class="field">
+                <label for="matricMarks">Obtained Marks</label>
+                <div class="with-max">
+                  <input type="number" id="matricMarks" min="0" max="1200" step="any" placeholder="e.g. 1020">
+                  <span class="max-badge">/ 1200</span>
+                </div>
+                <span class="error" id="matricMarksError"></span>
+              </div>
+            </div>
+            <div class="edu-block">
+              <h3>Intermediate</h3>
+              <div class="field">
+                <label for="interMarks">Obtained Marks</label>
+                <div class="with-max">
+                  <input type="number" id="interMarks" min="0" max="1200" step="any" placeholder="e.g. 980">
+                  <span class="max-badge">/ 1200</span>
+                </div>
+                <span class="error" id="interMarksError"></span>
+              </div>
+            </div>
+            <div class="edu-block">
+              <h3>Undergraduate / Graduation</h3>
+              <div class="field">
+                <label for="cgpa">Obtained CGPA</label>
+                <div class="with-max">
+                  <input type="number" id="cgpa" min="0" max="4" step="0.01" placeholder="e.g. 3.45">
+                  <span class="max-badge">/ 4.00</span>
+                </div>
+                <span class="error" id="cgpaError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="section">
+            <legend>Address Information</legend>
+            <div class="field">
+              <label for="address">Complete Address</label>
+              <textarea id="address" rows="4" placeholder="House no., street, city, province"></textarea>
+              <span class="error" id="addressError"></span>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== VIEW 2: Student Profile ===== -->
+    <div id="profileView" hidden>
+      <div class="card empty-state" id="emptyState" hidden>
+        <h1>No Information Found</h1>
+        <p>No student information found. Please complete the registration form first.</p>
+        <button type="button" class="btn" id="goFormBtn">Go to Registration Form</button>
+      </div>
+
+      <div class="card" id="profileCard" hidden>
+        <header class="profile-hero">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <div>
+            <h1>Review Your Submitted Information</h1>
+            <p class="subtitle">Please check that all the details below are correct.</p>
+          </div>
+        </header>
+
+        <section class="section">
+          <h2>Personal Information</h2>
+          <dl class="info-grid">
+            <div><dt>Student Name</dt><dd data-field="studentName"></dd></div>
+            <div><dt>Father's Name</dt><dd data-field="fatherName"></dd></div>
+            <div><dt>Contact Number</dt><dd data-field="contact"></dd></div>
+            <div><dt>CNIC Number</dt><dd data-field="cnic"></dd></div>
+            <div><dt>Gmail Address</dt><dd data-field="email"></dd></div>
+            <div><dt>Date of Birth</dt><dd data-field="dob"></dd></div>
+            <div><dt>Gender</dt><dd data-field="gender"></dd></div>
+          </dl>
+        </section>
+
+        <section class="section">
+          <h2>Educational Information</h2>
+          <dl class="info-grid three">
+            <div><dt>Matriculation</dt><dd data-field="matricMarks"></dd></div>
+            <div><dt>Intermediate</dt><dd data-field="interMarks"></dd></div>
+            <div><dt>Undergraduate / Graduation</dt><dd data-field="cgpa"></dd></div>
+          </dl>
+        </section>
+
+        <section class="section">
+          <h2>Address Information</h2>
+          <dl class="info-grid one">
+            <div><dt>Complete Address</dt><dd data-field="address"></dd></div>
+          </dl>
+        </section>
+
+        <div class="success-note">&#10004; Your information has been saved successfully.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">Created by Muhammad Shehroz Hayat</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
